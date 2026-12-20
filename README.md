@@ -71,6 +71,9 @@ Ubuntu + Swift 6.4.3 上跑通。
 1. Download the IPA from this fork's releases (unsigned; sign it with SideStore, AltStore or LiveContainer).
 2. Install it on your device with a tool like [AltStore](https://altstore.io).
 
+AltStore and SideStore sources in this repository (`AltStore.json`, `SideStore.json`) serve this build as well; add them once and the fork keeps updating itself.
+
+
 <sub>Requires iOS / iPadOS 18.0 or later.</sub>
 
 ## Community

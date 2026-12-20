@@ -39,3 +39,47 @@ WQFiles — silent audio, a background location session and a re-armed
 `beginBackgroundTask` — plus `UIBackgroundModes = audio, location`. That trades
 battery and an always-on location indicator for continued downloads, so it is
 deliberately out of this pass and recorded here as a later option.
+
+## Release process
+
+`Tools/linux-build/build-ios18.sh` reproduces the shipped IPA from a synced
+tree: compile, link, patch the executable, assemble the bundle from an official
+IPA, sign with `ldid`, zip. Environment variables override every path; the
+defaults match the build machine.
+
+After a build, check these before releasing:
+
+1. `LC_BUILD_VERSION` reads `sdk 26.0 minos 18.0` (`llvm-objdump --macho
+   --private-headers`), otherwise Liquid Glass is off on iOS 26.
+2. `llvm-objdump --macho --dylibs-used` shows no `_LocationEssentials` and no
+   strong `@rpath/libswiftCompatibilitySpan.dylib`.
+3. The app launches on a physical iOS 18 device and the Library, favorites,
+   downloads and image preview screens work.
+
+## Syncing upstream
+
+The fork tracks `EhPanda-Team/EhPanda`. Keep the merge mechanical and resolve
+the same handful of files every time:
+
+    git fetch https://github.com/EhPanda-Team/EhPanda.git main:upstream-main
+    git merge upstream-main
+
+| File | Rule |
+|---|---|
+| `AppPackage/Package.swift` | keep `platforms: [.iOS(.v18)]`, `swiftLanguageModes: [.v5]` and `BareSlashRegexLiterals` |
+| `EhPanda.xcodeproj/project.pbxproj` | keep `IPHONEOS_DEPLOYMENT_TARGET = 18.0` and `SWIFT_VERSION = 5.0` |
+| `Package.resolved` | keep `swift-collections` at 1.4.1 unless the Span dependency is solved |
+| `README*.md`, `AGENTS.md` | keep the fork banner; upstream body text wins |
+| `AltStore.json`, `SideStore.json` | keep this fork's 3.1.0 entry pointing at the fork release |
+| `Tools/linux-build/`, `AppExecutable/` | fork-only, no upstream conflicts expected |
+
+Then rebuild at target 18 and treat any new availability error as a new item for
+the compat layer. Two regressions to watch for specifically:
+
+- a new `swift_task_isCurrentExecutor` guard in a view body (Swift 6 semantics
+  creeping back in through a manifest change),
+- a new `Span`/`OutputSpan` reference (`llvm-nm -u | grep -i span`), which means
+  a dependency adopted Swift 6.2's Span and needs pinning or patching.
+
+GitHub Actions are disabled on the fork; upstream's workflows assume macOS
+runners and Apple secrets, so releases are cut by hand.
