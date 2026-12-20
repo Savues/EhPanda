@@ -24,3 +24,5 @@ AppPackage/.swiftpm/xcode/package.xcworkspace/xcuserdata
 
 # Python
 __pycache__
+AppPackage/Sources/**/GeneratedStringSymbols.generated.swift
+AppExecutable/.build/
