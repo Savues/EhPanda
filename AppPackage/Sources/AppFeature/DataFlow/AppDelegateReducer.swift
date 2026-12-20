@@ -70,6 +70,7 @@ public class AppDelegate: UIResponder, UIApplicationDelegate {
         // Crash reporting starts first, so that a crash anywhere later in launch is still caught. It neither
         // waits for nor depends on the analytics choice, because crash reports are not analytics data. The
         // start rule itself refuses Debug builds, test hosts and builds without a DSN.
+        SignalCrashLogger.install()
         CrashReporter.start()
         if !AppInfo.isTesting {
             store.send(.appDelegate(.onLaunchFinish))

@@ -70,6 +70,7 @@ let swiftLintPlugins: [PackageDescription.Target.PluginUsage] = [
 // Adopt the next language mode's available features consistently across sources and tests.
 // Keep these aligned with the project-level Xcode build settings.
 let sharedSwiftSettings: [PackageDescription.SwiftSetting] = [
+    .enableUpcomingFeature("BareSlashRegexLiterals"),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("ImmutableWeakCaptures"),
     .enableUpcomingFeature("InferIsolatedConformances"),
@@ -1318,6 +1319,9 @@ let package = Package(
         .map({ .library(name: $0, targets: [$0]) }),
     dependencies: dependencies,
     targets: targets,
-    swiftLanguageModes: [.v6],
+    // iOS 26 的 SwiftUI 会用 AsyncRenderer 线程求值 view body。Swift 6 语言模式会把
+    // 静态常量（例如 SFSafeSymbols 的 SFSymbol）当作 @MainActor 隔离，并在访问处插入
+    // 运行时检查，那条线程上一触发就是 SIGTRAP。移植包因此使用 Swift 5 语义。
+    swiftLanguageModes: [.v5],
     cxxLanguageStandard: .cxx14
 )
