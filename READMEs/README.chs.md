@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-<b>上游 3.1.0 要求 iOS / iPadOS 27.0；本分支降到 26.0，功能不变。</b>
+<b>上游 3.1.0 要求 iOS / iPadOS 27.0；本分支降到 18.0，功能不变。</b>
 </p>
 
 ## 关于本分支
@@ -27,14 +27,14 @@
 `submitTaskRequest`、`RawSpan` 字节序重载、`@Entry` 默认值），业务逻辑零改动。
 
 - 下载与文件夹、My Tags、Webtoon 阅读、Liquid Glass 界面全部保留。
-- 已在 iPhone（iOS 26.4.2）上验证启动与主要页面。
+- 已在 iPhone（iOS 26.4.2）与 iPad（iOS 18）上验证启动与主要页面。
 - 没有 Mac 也能构建：见 `Tools/linux-build/`。
 
 ## 安装步骤
 1. 从 [Releases](https://github.com/EhPanda-Team/EhPanda/releases) 下载 IPA 文件。
 2. 用 [AltStore](https://altstore.io) 这类工具安装到你的设备。
 
-<sub>需要 iOS / iPadOS 26.0 或以上版本。</sub>
+<sub>需要 iOS / iPadOS 18.0 或以上版本。</sub>
 
 ## 社区
 [![Twitter](https://img.shields.io/badge/Twitter-2CA5E0?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/ehpandaapp)

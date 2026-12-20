@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-<b>上游 3.1.0 要求 iOS 27。本分支把门槛降到 iOS 26.0，功能一处不减。</b><br>
+<b>上游 3.1.0 要求 iOS 27。本分支把门槛降到 iOS 18.0，功能一处不减。</b><br>
 <i>Upstream 3.1.0 requires iOS 27. This branch runs the same app on iOS 26.</i>
 </p>
 
@@ -28,10 +28,10 @@ EhPanda 3.1.0 的重写版把部署目标定在 iOS 27，并且全仓不写 `#av
 
 | | 上游 3.1.0 | 本分支 |
 |---|---|---|
-| 最低系统 | iOS / iPadOS 27.0 | **iOS / iPadOS 26.0** |
+| 最低系统 | iOS / iPadOS 27.0 | **iOS / iPadOS 18.0** |
 | 功能 | 下载与文件夹、My Tags、Webtoon、Liquid Glass 界面 | 完全相同 |
 | 构建 | Xcode 27（需要 Mac） | Xcode 27 **或** Linux（见 `Tools/linux-build`） |
-| 已验证 | — | iPhone，iOS 26.4.2，LiveContainer 侧载 |
+| 已验证 | — | iPhone / iPad，iOS 18 与 26.4.2，LiveContainer 侧载 |
 
 ### 改了哪些 iOS 27 独占 API
 
@@ -71,7 +71,7 @@ Ubuntu + Swift 6.4.3 上跑通。
 1. Download the IPA from this fork's releases (unsigned; sign it with SideStore, AltStore or LiveContainer).
 2. Install it on your device with a tool like [AltStore](https://altstore.io).
 
-<sub>Requires iOS / iPadOS 26.0 or later.</sub>
+<sub>Requires iOS / iPadOS 18.0 or later.</sub>
 
 ## Community
 [![Twitter](https://img.shields.io/badge/Twitter-2CA5E0?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/ehpandaapp)
