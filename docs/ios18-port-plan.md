@@ -83,5 +83,13 @@ the compat layer. Two regressions to watch for specifically:
 - a new `Span`/`OutputSpan` reference (`llvm-nm -u | grep -i span`), which means
   a dependency adopted Swift 6.2's Span and needs pinning or patching.
 
-GitHub Actions are disabled on the fork; upstream's workflows assume macOS
-runners and Apple secrets, so releases are cut by hand.
+GitHub's Actions settings carry the CI state: `fork-build.yml` is the only active
+workflow, every upstream one is disabled through the API (no file changes, so no
+merge conflicts). A merge that brings in new upstream workflows leaves them
+enabled, so **re-disable them after every sync**.
+
+Keep `AppPackage/.build/artifacts` in place even though the app builds from
+`AppExecutable/.build`: SwiftPM resolves the binary dependencies against the
+package that declares them. If it is lost, hardlink it back instead of
+re-downloading 880 MB:
+`cp -al AppExecutable/.build/artifacts AppPackage/.build/artifacts`.
