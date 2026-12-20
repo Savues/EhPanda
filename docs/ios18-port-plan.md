@@ -1,7 +1,12 @@
 # iOS 18 port plan
 
-Status: first pass landed on `port/ios18-minimum`. The 26 floor remains the
-shipped baseline; 18 is being brought up in parallel.
+Status: shipped as release `ios18-3.1.0`. The 18 build runs on iOS 18 and on
+26, where it keeps Liquid Glass.
+
+Shipped as: deployment target 18.0, Swift 5 language mode, `#available`
+fallbacks for every iOS 26/27-only API, `swift-collections` pinned to 1.4.1,
+`Span` compatibility library weak-linked, and the SDK marker patched to 26.0 so
+iOS 26 still adopts the current design. See `Tools/linux-build/`.
 
 ## Scope
 

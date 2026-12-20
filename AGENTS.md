@@ -1,3 +1,5 @@
+> **Fork note (iOS 18 backport).** This fork ships EhPanda on iOS / iPadOS 18.0: deployment target 18.0, Swift 5 language mode in both `Package.swift` and the Xcode project, and `#available` fallbacks for every iOS 26/27-only API. The “no availability guards” policy below describes upstream, not this branch.
+
 # AGENTS.md
 
 Every agent also reads the local [AGENTS.local.md](AGENTS.local.md) when it exists, before working on this project, and follows it.
