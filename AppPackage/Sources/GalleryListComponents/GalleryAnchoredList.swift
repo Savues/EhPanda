@@ -82,7 +82,7 @@ private struct GalleryRowAnchor: ViewModifier {
 }
 
 private extension EnvironmentValues {
-    @Entry var galleryRowAnchorTracker: GalleryRowAnchorTracker?
+    @Entry var galleryRowAnchorTracker: GalleryRowAnchorTracker? = nil
 }
 
 /// Row frames stay unobserved, so scrolling only invalidates views when the visible gallery changes.

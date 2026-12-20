@@ -310,7 +310,7 @@ struct ValuePicker: View {
     }
 
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent(String(localized: title)) {
             Text(String(Int(draft)) + unit)
                 .foregroundStyle(.tint)
         }

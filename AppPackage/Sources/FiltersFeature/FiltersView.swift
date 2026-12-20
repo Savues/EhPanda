@@ -43,11 +43,11 @@ public struct FiltersView: View {
                     submitAction: { store.send(.onTextFieldSubmitted) }
                 )
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .synchronize($store.focusedBound, $focusedBound)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismiss.callAsFunction)
+                    Button(action: dismiss.callAsFunction) { Image(systemName: "xmark") }
                 }
             }
             .navigationTitle(.RLocalizable.filters)

@@ -37,7 +37,7 @@ struct AppActivityLogsView: View {
                     $0.visible(store.loadingState != .loading && store.displayedLogs.isEmpty)
                 }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .searchable(text: $keyword, placement: .navigationBarDrawer)
         .onSubmit(of: .search) {
             store.send(.queryLogs(keyword))
@@ -110,7 +110,7 @@ struct AppActivityLogsView: View {
             Button {
                 isRunPickerPresented = true
             } label: {
-                Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCalendar)
+                Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCircle)
             }
         }
     }
@@ -160,12 +160,12 @@ private struct RunPickerSheet: View {
                     }
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(.appActivityLogsViewRuns)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismissAction)
+                    Button(action: dismissAction) { Image(systemName: "xmark") }
                 }
             }
         }

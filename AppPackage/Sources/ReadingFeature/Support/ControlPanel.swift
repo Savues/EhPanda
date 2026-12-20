@@ -85,8 +85,8 @@ struct ControlPanel<G: Gesture>: View {
                             .frame(width: sliderRowHeight, height: sliderRowHeight)
                         }
                         .buttonStyle(.plain)
-                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
-                        .interactiveHover(.highlight, in: .rect(cornerRadius: 16))
+                        .glassEffectCompat(.interactive, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .interactiveHover(.highlight, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .accessibilityIdentifier(AccessibilityIdentifiers.readingMoveControls)
                         .environment(\.layoutDirection, layoutDirection)
                         .offset(x: moveButtonOffset)
@@ -183,8 +183,8 @@ private struct LowerPanel<G: Gesture>: View {
                         .frame(width: closeButtonSize, height: closeButtonSize)
                 }
                 .foregroundStyle(.primary)
-                .glassEffect(.regular.interactive())
-                .interactiveHover(.highlight, in: .capsule)
+                .glassEffectCompat(.interactive)
+                .interactiveHover(.highlight, in: Capsule())
                 .gesture(dismissGesture)
                 .accessibilityFocused(controlFocus, equals: .close)
                 .visible(!showsSliderPreview)
@@ -263,7 +263,7 @@ private struct LowerPanel<G: Gesture>: View {
                 .accessibilityIdentifier(AccessibilityIdentifiers.readingSliderRow)
             }
             .frame(maxWidth: fillsWidth ? .infinity : nil)
-            .glassEffect(in: .rect(cornerRadius: 16))
+            .glassEffectCompat(in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .padding(.horizontal, SliderPreivew.outerPadding)
         }
         .accessibilityElement(children: .contain)

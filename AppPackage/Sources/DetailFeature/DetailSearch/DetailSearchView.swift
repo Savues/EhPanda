@@ -67,7 +67,7 @@ struct DetailSearchView: View {
     }
 
     private func toolbar() -> some ToolbarContent {
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             GalleryLayoutPicker(scope: .search)
             FiltersButton {
                 store.send(.filtersButtonTapped)

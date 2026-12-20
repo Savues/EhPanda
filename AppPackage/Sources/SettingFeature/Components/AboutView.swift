@@ -51,10 +51,10 @@ struct AboutView: View {
                 }
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.ehPanda)
         .toolbar {
-            ToolbarItem(placement: .largeSubtitle) {
+            ToolbarItem(placement: .principal) {
                 VStack(alignment: .leading) {
                     Text(.Constant.copyright)
                     Text(version)

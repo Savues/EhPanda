@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 import ComposableArchitecture
 import SwiftUI
@@ -43,16 +44,16 @@ struct PostCommentView: View {
         NavigationStack {
             TextEditor(text: $content)
                 .frame(maxHeight: .infinity, alignment: .top)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
                 .focused($isTextEditorFocused)
                 .accessibilityLabel(.accessibilityComment)
                 .padding()
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .close, action: cancelAction)
+                        Button(role: .cancel, action: cancelAction) { Image(systemName: "xmark") }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(role: .confirm, action: postAction)
+                        Button(action: postAction) { Image(systemName: "checkmark") }
                             .disabled(content.isEmpty)
                     }
                 }

@@ -109,13 +109,13 @@ struct DownloadInspectorView: View {
                 .listStyle(.insetGrouped)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .toast($store.scope(\.$toast, action: \.toast))
         .navigationTitle(.downloadStatus)
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close, action: dismiss.callAsFunction)
+                Button(role: .cancel, action: dismiss.callAsFunction) { Image(systemName: "xmark") }
             }
         }
     }
@@ -178,7 +178,6 @@ struct DownloadInspectorPageGroupRow: View {
             Image(systemSymbol: status.symbol)
                 .foregroundStyle(status.tintColor)
                 .font(.title3)
-                .labelReservedIconWidth(24)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {

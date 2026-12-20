@@ -12,7 +12,7 @@ struct DownloadSettingView: View {
         Form {
             Section {
                 VStack(alignment: .leading) {
-                    LabeledContent(.simultaneousDownloads) {
+                    LabeledContent(String(localized: .simultaneousDownloads)) {
                         Text(setting.downloadThreadLimit, format: .number)
                             .monospacedDigit()
                             .contentTransition(.numericText(value: Double(setting.downloadThreadLimit)))
@@ -38,7 +38,7 @@ struct DownloadSettingView: View {
                 Text(.networkDescription)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.title)
     }
 }

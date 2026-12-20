@@ -73,13 +73,21 @@ struct HomePaneSheet<Item: Identifiable, Sheet: View>: UIViewControllerRepresent
 
         private func configure(_ controller: HostingController, for item: Item) {
             guard let sheet = controller.sheetPresentationController else { return }
-            if presentation.usesSplitLayout {
-                let side = presentation.side(item)
-                sheet.preferredPlacement = side.placement(layoutDirection: layoutDirection)
-                controller.configure(side: side, viewport: presentation.viewport)
+            if #available(iOS 27.0, *) {
+                if presentation.usesSplitLayout {
+                    let side = presentation.side(item)
+                    sheet.preferredPlacement = side.placement(layoutDirection: layoutDirection)
+                    controller.configure(side: side, viewport: presentation.viewport)
+                } else {
+                    sheet.preferredPlacement = .automatic
+                    controller.configure(side: nil, viewport: presentation.viewport)
+                }
             } else {
-                sheet.preferredPlacement = .automatic
-                controller.configure(side: nil, viewport: presentation.viewport)
+                // iOS 26 没有分屏放置；面板按系统默认呈现。
+                controller.configure(
+                    side: presentation.usesSplitLayout ? presentation.side(item) : nil,
+                    viewport: presentation.viewport
+                )
             }
         }
     }

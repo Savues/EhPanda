@@ -87,9 +87,9 @@ extension CommentVoteSlot {
     var symbol: SFSymbol {
         switch (direction, isWithdraw) {
         case (.upVote, false): .handThumbsup
-        case (.upVote, true): .handThumbsupSlash
+        case (.upVote, true): .handThumbsup
         case (.downVote, false): .handThumbsdown
-        case (.downVote, true): .handThumbsdownSlash
+        case (.downVote, true): .handThumbsdown
         }
     }
 }

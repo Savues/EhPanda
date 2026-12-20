@@ -27,7 +27,7 @@ struct MyTagsView: View {
 
     var body: some View {
         content
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .toolbar(content: toolbar)
             // Select mode hides the tab bar and the back button and takes the inline title (J-2, P-13 of quick
             // 261126-wzj).
@@ -41,7 +41,7 @@ struct MyTagsView: View {
             .sheet(item: $store.browserURL.sending(\.browserChanged), id: \.absoluteString) { url in
                 WebView(url: url.wrappedValue)
                     .ignoresSafeArea(edges: .bottom)
-                    .scrollEdgeEffectStyle(.soft, for: .top)
+                    .scrollEdgeEffectStyleCompat(.soft, for: .top)
                     .privacyMask()
             }
             .navigationTitle(title)
@@ -95,9 +95,9 @@ struct MyTagsView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 // Done, the system's confirm button (P-2).
-                Button(role: .confirm) {
+                Button(action: {
                     withAnimation(.default) { _ = store.send(.selectDoneTapped) }
-                }
+                    }) { Image(systemName: "checkmark") }
                 // J-6.
                 .disabled(store.isChangingSelectedTags)
             }
@@ -111,7 +111,7 @@ struct MyTagsView: View {
                     moveMenu
                 }
             }
-            ToolbarSpacer(.flexible, placement: .bottomBar)
+            ToolbarSpacerCompat(.flexible)
             ToolbarItem(placement: .bottomBar) {
                 // While its delete is on its way a progress view takes Delete's place and reads its label; the
                 // confirmation's own Delete started it, and a failed delete's alert shows on Delete once it is back
@@ -330,7 +330,7 @@ struct MyTagsView: View {
             Button(.RLocalizable.myTagsAddTag) {
                 store.send(.addTagTapped)
             }
-            .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+            .glassButtonStyleCompat()
             .interactiveHover(.highlight, in: .capsule)
             .padding()
         }

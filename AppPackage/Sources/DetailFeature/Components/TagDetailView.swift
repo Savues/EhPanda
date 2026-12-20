@@ -28,7 +28,7 @@ struct TagDetailView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(detail.title.emojisRipped)
         }
     }

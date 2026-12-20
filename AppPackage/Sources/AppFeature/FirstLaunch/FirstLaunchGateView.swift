@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 import ComposableArchitecture
 import Foundation
@@ -86,8 +87,8 @@ struct FirstLaunchPage<Content: View, Bottom: View>: View {
             .column()
         }
         .accessibilityIdentifier(identifier)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
-        .safeAreaBar(edge: .bottom) {
+        .scrollEdgeEffectStyleCompat(.soft, for: [.top, .bottom])
+        .safeAreaBarCompat(edge: .bottom) {
             bottom
                 .padding(.top, 8)
                 .padding(.bottom, 16)

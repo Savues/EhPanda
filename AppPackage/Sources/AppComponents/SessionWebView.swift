@@ -65,7 +65,7 @@ public final class SessionWebViewController: UIViewController {
         cookieStore = configuration.websiteDataStore.httpCookieStore
         webView = WKWebView(frame: .zero, configuration: configuration)
         super.init(nibName: nil, bundle: nil)
-        webView.scrollView.topEdgeEffect.style = .soft
+        if #available(iOS 26.0, *) { webView.scrollView.topEdgeEffect.style = .soft }
         webView.accessibilityIdentifier = AccessibilityIdentifiers.sessionWebView
         // The page's address, so a test can tell which page the sheet holds; never a cookie value.
         webView.accessibilityValue = url.absoluteString

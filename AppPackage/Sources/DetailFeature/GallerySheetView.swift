@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 public import ComposableArchitecture
 public import SwiftUI
@@ -20,6 +21,6 @@ public struct GallerySheetView: View {
         } destination: { store in
             galleryDestination(store)
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
     }
 }

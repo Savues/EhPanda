@@ -70,15 +70,15 @@ public struct ReadingView: View {
     public var body: some View {
         NavigationStack {
             content
-                .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+                .scrollEdgeEffectStyleCompat(.soft, for: [.top, .bottom])
                 // The bottom edge softens only under the shown control panel; a hidden panel
                 // leaves the page edge to edge.
-                .scrollEdgeEffectHidden(!store.showsPanel, for: .bottom)
+                .scrollEdgeEffectHiddenCompat(!store.showsPanel, for: .bottom)
                 .toolbar(content: readingToolbar)
                 .toolbarTitleDisplayMode(.inline)
-                .toolbarMinimizationBehavior(.never, for: .navigationBar)
+                .toolbarMinimizationBehaviorCompat(minimizes: false, for: .navigationBar)
                 .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .navigationBar)
-                .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .statusBar)
+                .toolbarVisibilityForStatusBarCompat(store.showsPanel ? .visible : .hidden)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 // Outside captures, the home indicator follows the controls like the status bar.
                 // The system still answers a swipe from the edge when its indicator is hidden.
@@ -121,7 +121,7 @@ public struct ReadingView: View {
         }
         .sheet(item: $store.destination.share, id: \.id) { shareItemBox in
             ActivityView(activityItems: [shareItemBox.wrappedValue.associatedValue])
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
                 .privacyMask()
         }
         // The control panel is an overlay, outside the safe area the toast stands on, so while it shows the toast
@@ -223,7 +223,7 @@ public struct ReadingView: View {
         // navigation bar gives the top; `.scrollEdgeEffectHidden` drops it with the panel. The
         // pages above already ignore the safe area, so the bar's inset never reaches them: pager
         // frames, paging snaps and the vertical list's center anchor keep their geometry.
-        .safeAreaBar(edge: .bottom, spacing: 0) {
+        .safeAreaBarCompat(edge: .bottom, spacing: 0) {
             // The bar waits for a reading area. While the reader is presented it is offered no size,
             // and the bar's padding and height alone made it measure 32 by 118 pt, which seeded the
             // vertical list at that width: the pages built above the resume page kept the heights
@@ -588,7 +588,7 @@ private struct HorizontalPager<PageView: View>: View {
                 // `enumerated()` rather than indexing by position: `\.offset` is the identical
                 // 0-based position id the `indices` form produced, so the scroll ids are unchanged,
                 // and the page is read as an element instead of through an unguarded subscript.
-                ForEach(positions.enumerated(), id: \.offset) { _, page in
+                ForEach(Array(positions.enumerated()), id: \.offset) { _, page in
                     content(page)
                         .containerRelativeFrame(.horizontal)
                         // Pages re-normalize to LTR: `imageContainerConfigs` already swaps the
@@ -601,7 +601,7 @@ private struct HorizontalPager<PageView: View>: View {
         }
         .scrollIndicators(.hidden)
         .scrollTargetBehavior(.paging)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+        .scrollEdgeEffectStyleCompat(.soft, for: [.top, .bottom])
         .scrollPosition(id: $scrollPositionID)
         .onScrollTargetVisibilityChange(idType: Int.self, threshold: 0.5) { positions in
             shownPosition = positions.count == 1 ? positions.first : nil

@@ -22,18 +22,17 @@ struct ReadingToolbar: ToolbarContent {
     let retryAllFailedImagesAction: () -> Void
 
     var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
+        HighPriorityToolbarItem(placement: .topBarLeading) {
             Button(action: dismissAction) {
                 Label(.close, systemSymbol: .xmark)
             }
         }
-        .visibilityPriority(.high)
         // Leading in every size class, never `.title`: the bar leaves a `.title` item out of its visibility-priority
         // overflow and drops it outright when it does not fit, as in a narrow iPad window whose window controls take
         // the leading edge. Here, at high priority, it stays and the automatic-priority actions overflow instead.
         // The toolbar is handed the title rather than a view of its own reading the page: in a toolbar item, such a
         // view was measured (2026-11-03, iOS 27) to keep showing a page after the reader had left it.
-        ToolbarItem(placement: .topBarLeading) {
+        HighPriorityToolbarItem(placement: .topBarLeading, hidesSharedBackground: true) {
             Text(title)
                 .font(.headline)
                 // The leading slot proposes less width than the text needs, which would wrap the digits.
@@ -45,10 +44,8 @@ struct ReadingToolbar: ToolbarContent {
                 .padding(.horizontal, 12)
                 // Match the native toolbar glass height while allowing taller content to grow.
                 .frame(minHeight: 44)
-                .glassEffect(.regular)
+                .glassEffectCompat(.regular)
         }
-        .sharedBackgroundVisibility(.hidden)
-        .visibilityPriority(.high)
         ToolbarItem(placement: .topBarTrailing) {
             Button {
                 enablesLiveText.toggle()
@@ -88,7 +85,7 @@ struct ReadingToolbar: ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             AutoPlayMenu(handler: autoPlayHandler)
         }
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             Button(action: retryAllFailedImagesAction) {
                 Label(.retryAllFailedImages, systemSymbol: .exclamationmarkArrowTrianglehead2ClockwiseRotate90)
             }

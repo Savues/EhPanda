@@ -15,7 +15,7 @@ public final class VisibleViewportSampling {
 
 public extension EnvironmentValues {
     /// Production leaves this nil so each view continues sampling its own visible container.
-    @Entry var visibleViewportSampling: VisibleViewportSampling?
+    @Entry var visibleViewportSampling: VisibleViewportSampling? = nil
 }
 
 public extension View {

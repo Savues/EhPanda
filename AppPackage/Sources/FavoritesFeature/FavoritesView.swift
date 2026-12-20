@@ -109,7 +109,7 @@ public struct FavoritesView: View {
         } else {
             NotLoginView(action: { store.send(.onNotLoginViewButtonTapped) })
                 .transition(.opacity)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
         }
     }
 
@@ -143,7 +143,7 @@ public struct FavoritesView: View {
                     .symbolRenderingMode(.hierarchical)
             }
         }
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             if showsCategoryControls {
                 Picker(.RLocalizable.favorites, selection: $store.favoritesIndex.sending(\.setFavoritesIndex)) {
                     ForEach(-1..<10, id: \.self) { index in

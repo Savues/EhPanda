@@ -85,7 +85,7 @@ struct WatchedView: View {
         } else {
             NotLoginView(action: { store.send(.onNotLoginViewButtonTapped) })
                 .transition(.opacity)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
         }
     }
 
@@ -98,7 +98,7 @@ struct WatchedView: View {
                 store.send(.filtersButtonTapped)
             }
         }
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             DateSeekButton(navigation: store.dateSeekNavigation) { navigation in
                 store.send(.dateSeekButtonTapped(navigation))
             }

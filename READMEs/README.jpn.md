@@ -19,7 +19,7 @@
 1. [Releases](https://github.com/EhPanda-Team/EhPanda/releases) から IPA ファイルをダウンロードします。
 2. [AltStore](https://altstore.io) などのツールでデバイスにインストールします。
 
-<sub>iOS / iPadOS 27.0 以降が必要です。</sub>
+<sub>iOS / iPadOS 18.0 以降が必要です。</sub>
 
 ## コミュニティ
 [![Twitter](https://img.shields.io/badge/Twitter-2CA5E0?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/ehpandaapp)

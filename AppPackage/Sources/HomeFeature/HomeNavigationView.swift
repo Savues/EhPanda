@@ -85,7 +85,7 @@ struct HomePrimaryNavigationView: View {
                 galleryDestination(store)
             }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .scrollEdgeEffectStyleCompat(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 
 }
@@ -107,7 +107,7 @@ struct HomeToplistsNavigationView: View {
                 }
                 .refreshable { await store.send(.fetchAllToplistsGalleries).finish() }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .scrollEdgeEffectStyleCompat(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 }
 

@@ -188,7 +188,7 @@ public final class FullContentHost<Content: View> {
         let originalOffset = verticalScrollHost.contentOffset
         let originalInsets = verticalScrollHost.adjustedContentInset
         let originalScrollHeight = verticalScrollHost.bounds.height
-        let originalSceneBounds = scene.effectiveGeometry.coordinateSpace.bounds
+        let originalSceneBounds = scene.fullContentBoundsCompat
         let originalOrientation = scene.effectiveGeometry.interfaceOrientation
         let scrollGeometry = HostedHierarchy.descendants(of: controller.view)
             .compactMap({ $0 as? UIScrollView })
@@ -426,7 +426,7 @@ public final class FullContentHost<Content: View> {
             }
         guard isAttachedToActiveWindow, window.bounds.size == viewport.size,
               controller.view.bounds == originalRootBounds,
-              scene.effectiveGeometry.coordinateSpace.bounds == originalSceneBounds,
+              scene.fullContentBoundsCompat == originalSceneBounds,
               scene.effectiveGeometry.interfaceOrientation == originalOrientation,
               scrollFramesMatch else {
             throw FullContentHostError.logicalViewportChanged
@@ -447,7 +447,7 @@ public final class FullContentHost<Content: View> {
             outputSize: fullImage.size,
             renderSettleSamples: measurement.renderSettleSamples,
             renderSliceCount: rendering.slices.count,
-            sceneBounds: scene.effectiveGeometry.coordinateSpace.bounds,
+            sceneBounds: scene.fullContentBoundsCompat,
             stableIterations: stableIterations,
             statusBarHidden: measurement.statusBarHidden,
             testHostPath: executable.path(percentEncoded: false),
@@ -829,5 +829,17 @@ private struct ViewportSamplingContent<Content: View, Sampling: AnyObject>: View
 
     var body: some View {
         content.environment(key, sampling)
+    }
+}
+
+
+private extension UIWindowScene {
+    /// `effectiveGeometry.coordinateSpace` 是 iOS 26 才有的；旧系统用屏幕边界。
+    var fullContentBoundsCompat: CGRect {
+        if #available(iOS 26.0, *) {
+            effectiveGeometry.coordinateSpace.bounds
+        } else {
+            screen.bounds
+        }
     }
 }

@@ -10,7 +10,7 @@ import SwiftUI
 // MARK: ToolBar
 extension DetailView {
     func toolbar() -> some ToolbarContent {
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             Button {
                 store.send(.archivesButtonTapped)
             } label: {

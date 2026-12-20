@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 import AppModels
 import ComposableArchitecture
@@ -50,7 +51,7 @@ struct BlockedUsersView: View {
         // same colour when the last name goes (C-12 switches in place).
         .scrollContentBackground(.hidden)
         .background(Color(uiColor: .systemGroupedBackground))
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.RLocalizable.blockedUsers)
     }
 

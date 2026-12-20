@@ -134,7 +134,7 @@ public struct QuickSearchView: View {
             .synchronize($store.focusedField, $focusedField)
             .environment(\.editMode, $store.listEditMode)
             .animation(listAnimation, value: store.listEditMode)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .toolbar(content: toolbar)
             .navigationDestination(item: $store.editKind) { editSavedSearchView(for: $0) }
             .navigationTitle(.RLocalizable.quickSearch)
@@ -144,7 +144,7 @@ public struct QuickSearchView: View {
     private func toolbar() -> some ToolbarContent {
         Group {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .cancel, action: dismiss.callAsFunction)
+                Button(action: dismiss.callAsFunction) { Image(systemName: "xmark") }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -205,7 +205,7 @@ extension QuickSearchView {
         var body: some View {
             Form {
                 Section(.name) {
-                    TextField(.optionalPlaceholder, text: $savedSearch.name)
+                    TextField(String(localized: .optionalPlaceholder), text: $savedSearch.name)
                         .submitLabel(.next).focused(focusedField, equals: .name)
                 }
                 Section(.searchTerms) {
@@ -233,7 +233,7 @@ extension QuickSearchView {
                     )
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .toolbar(content: toolbar)
             .onSubmit(of: .text, onTextFieldSubmitted)
             .navigationTitle(title)
@@ -251,7 +251,7 @@ extension QuickSearchView {
 
         private func toolbar() -> some ToolbarContent {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button(role: .confirm, action: confirmAction)
+                Button(action: confirmAction) { Image(systemName: "checkmark") }
             }
         }
     }

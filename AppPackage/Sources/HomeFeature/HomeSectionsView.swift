@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 import AppModels
 import AutomationIdentifiers
@@ -27,7 +28,7 @@ struct HomeSectionsView: View {
                 }
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .onVisibleViewportChange { viewport = $0 }
         .accessibilityIdentifier(identifier)
     }

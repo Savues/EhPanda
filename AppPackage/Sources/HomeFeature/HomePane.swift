@@ -8,6 +8,7 @@ public enum HomePane: Equatable, Sendable {
 
     var opposite: Self { self == .left ? .right : .left }
 
+    @available(iOS 27.0, *)
     func placement(layoutDirection: LayoutDirection) -> UISheetPresentationController.Placement {
         switch (self, layoutDirection) {
         case (.left, .leftToRight), (.right, .rightToLeft):

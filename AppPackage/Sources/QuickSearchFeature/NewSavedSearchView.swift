@@ -28,7 +28,7 @@ public struct NewSavedSearchView: View {
 
     private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel, action: dismiss.callAsFunction)
+            Button(action: dismiss.callAsFunction) { Image(systemName: "xmark") }
         }
     }
 }

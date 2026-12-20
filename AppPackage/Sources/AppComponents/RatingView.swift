@@ -12,39 +12,39 @@ public struct RatingView: View {
     public var body: some View {
         HStack(spacing: 0) {
             if rating == 0.0 {
-                ForEach(0..<5) { _ in NotFilledStar() }
+                ForEach(0..<5) { _ in Image(systemSymbol: .star) }
             } else if rating == 0.5 {
-                ForEach(0..<1) { _ in HalfFilledStar() }
-                ForEach(0..<4) { _ in NotFilledStar() }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starLeadinghalfFilled) }
+                ForEach(0..<4) { _ in Image(systemSymbol: .star) }
             } else if rating == 1.0 {
-                ForEach(0..<1) { _ in FilledStar() }
-                ForEach(0..<4) { _ in NotFilledStar() }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<4) { _ in Image(systemSymbol: .star) }
             } else if rating == 1.5 {
-                ForEach(0..<1) { _ in FilledStar() }
-                ForEach(0..<1) { _ in HalfFilledStar() }
-                ForEach(0..<3) { _ in NotFilledStar() }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starLeadinghalfFilled) }
+                ForEach(0..<3) { _ in Image(systemSymbol: .star) }
             } else if rating == 2.0 {
-                ForEach(0..<2) { _ in FilledStar() }
-                ForEach(0..<3) { _ in NotFilledStar() }
+                ForEach(0..<2) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<3) { _ in Image(systemSymbol: .star) }
             } else if rating == 2.5 {
-                ForEach(0..<2) { _ in FilledStar() }
-                ForEach(0..<1) { _ in HalfFilledStar() }
-                ForEach(0..<2) { _ in NotFilledStar() }
+                ForEach(0..<2) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starLeadinghalfFilled) }
+                ForEach(0..<2) { _ in Image(systemSymbol: .star) }
             } else if rating == 3.0 {
-                ForEach(0..<3) { _ in FilledStar() }
-                ForEach(0..<2) { _ in NotFilledStar() }
+                ForEach(0..<3) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<2) { _ in Image(systemSymbol: .star) }
             } else if rating == 3.5 {
-                ForEach(0..<3) { _ in FilledStar() }
-                ForEach(0..<1) { _ in HalfFilledStar() }
-                ForEach(0..<1) { _ in NotFilledStar() }
+                ForEach(0..<3) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starLeadinghalfFilled) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .star) }
             } else if rating == 4.0 {
-                ForEach(0..<4) { _ in FilledStar() }
-                ForEach(0..<1) { _ in NotFilledStar() }
+                ForEach(0..<4) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .star) }
             } else if rating == 4.5 {
-                ForEach(0..<4) { _ in FilledStar() }
-                ForEach(0..<1) { _ in HalfFilledStar() }
+                ForEach(0..<4) { _ in Image(systemSymbol: .starFill) }
+                ForEach(0..<1) { _ in Image(systemSymbol: .starLeadinghalfFilled) }
             } else if rating == 5.0 {
-                ForEach(0..<5) { _ in FilledStar() }
+                ForEach(0..<5) { _ in Image(systemSymbol: .starFill) }
             }
         }
         // The five symbols are one fact, not five: read separately they are SF Symbol descriptions
@@ -62,21 +62,6 @@ private extension RatingView {
         rawRating.halfRounded
     }
 
-    struct FilledStar: View {
-        var body: some View {
-            Image(systemSymbol: .starFill)
-        }
-    }
-    struct HalfFilledStar: View {
-        var body: some View {
-            Image(systemSymbol: .starLeadinghalfFilled)
-        }
-    }
-    struct NotFilledStar: View {
-        var body: some View {
-            Image(systemSymbol: .star)
-        }
-    }
 }
 
 #Preview("Interactive", traits: .sizeThatFitsLayout) {

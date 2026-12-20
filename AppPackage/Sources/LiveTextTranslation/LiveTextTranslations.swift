@@ -12,7 +12,9 @@ public extension View {
                 await translator.sessionEnded(work.id)
                 return
             }
-            defer { session.cancel() }
+            defer {
+                if #available(iOS 26.0, *) { session.cancel() }
+            }
             for await batch in work.requests {
                 guard !Task.isCancelled, await translator.session?.id == work.id else { break }
                 let requests = batch.sources.map { source in
@@ -36,7 +38,12 @@ public extension View {
                         return
                     }
                     // Readiness classifies a model failure; it is never polled or used as a barrier.
-                    guard await session.isReady else {
+                    let ready: Bool = if #available(iOS 26.0, *) {
+                        await session.isReady
+                    } else {
+                        true
+                    }
+                    guard ready else {
                         await translator.modelsUnavailable(in: work.id, with: error)
                         return
                     }

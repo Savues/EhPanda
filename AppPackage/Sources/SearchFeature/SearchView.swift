@@ -89,7 +89,7 @@ struct SearchView: View {
                 store.send(.filtersButtonTapped)
             }
         }
-        ToolbarOverflowMenu {
+        ToolbarOverflowMenuCompat {
             DateSeekButton(navigation: store.dateSeekNavigation) { navigation in
                 store.send(.dateSeekButtonTapped(navigation))
             }

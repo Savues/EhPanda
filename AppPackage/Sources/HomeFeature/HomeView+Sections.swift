@@ -254,7 +254,7 @@ struct CardSlideSection: View, Equatable {
             .tint(.primary)
             .multilineTextAlignment(.leading)
         }
-        .interactiveHover(.lift, in: .rect(cornerRadius: 15))
+        .interactiveHover(.lift, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
         .frame(width: cardWidth)
         // Nearest-center handoff: `.viewAligned` settles on the nearest alignment, so the card
         // whose actual bounds cross the viewport midpoint is the card the scroll will land on.
@@ -597,7 +597,7 @@ struct VerticalToplistsStack: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            ForEach(galleries.enumerated(), id: \.offset) { offset, gallery in
+            ForEach(Array(galleries.enumerated()), id: \.offset) { offset, gallery in
                 VStack(spacing: 10) {
                     Button {
                         navigateAction(gallery)
@@ -640,7 +640,7 @@ struct MiscGridSection: View {
                             } label: {
                                 HomeDestinationCard(type: type)
                             }
-                            .interactiveHover(.lift, in: .rect(cornerRadius: 15))
+                            .interactiveHover(.lift, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                             // The card is sized against the scroll view's container, which a content
                             // margin would shrink, so its 20pt inset is padding that belongs to the
                             // snap target: a snapped card rests at the inset the first one does.
@@ -658,7 +658,7 @@ struct MiscGridSection: View {
                             } label: {
                                 MiscGridItem(title: type.title, symbol: type.symbol).tint(.primary)
                             }
-                            .interactiveHover(.lift, in: .rect(cornerRadius: 15))
+                            .interactiveHover(.lift, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                             .padding(.trailing, type == types.last ? 0 : 10)
                         }
                     }
@@ -706,6 +706,6 @@ struct MiscGridItem: View {
                 .offset(x: 20, y: 20)
         }
         .padding(30)
-        .glassEffect(.clear.tint(.init(.systemGray6)), in: .rect(cornerRadius: 15))
+        .glassEffectCompat(.clear, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
     }
 }

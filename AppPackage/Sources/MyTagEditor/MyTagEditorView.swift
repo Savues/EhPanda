@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import AppTools
 public import ComposableArchitecture
 import Resources
 public import SwiftUI
@@ -29,22 +30,22 @@ public struct MyTagEditorView: View {
                     removeSection
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(store.isAdding ? .RLocalizable.myTagsAddTag : .myTagsEditTag)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) {
+                    Button(role: .cancel, action: {
                         store.send(.closeTapped)
-                    }
+                        }) { Image(systemName: "xmark") }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if store.running == .confirm {
                         ProgressView()
                     } else {
-                        Button(role: .confirm) {
+                        Button(action: {
                             store.send(.confirmTapped)
-                        }
+                            }) { Image(systemName: "checkmark") }
                         .disabled(!store.canConfirm)
                         // On the control whose request failed (AGENTS.md dialog placement).
                         .appAlert(alert(for: .confirm))
@@ -63,7 +64,7 @@ public struct MyTagEditorView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            LabeledContent(.myTagsTag) {
+            LabeledContent(String(localized: .myTagsTag)) {
                 if store.isNameEditable {
                     TextField(text: $store.name, prompt: Text(.myTagsTagPrompt)) {
                         Text(.myTagsTag)
@@ -134,7 +135,7 @@ public struct MyTagEditorView: View {
     /// stop at the ends of the site's range (G-3 of quick 261126-wzg).
     private var weightSection: some View {
         Section {
-            LabeledContent(.myTagsWeight) {
+            LabeledContent(String(localized: .myTagsWeight)) {
                 HStack(spacing: 12) {
                     TextField(text: $store.weightText, prompt: Text(0, format: .number)) {
                         Text(.myTagsWeight)

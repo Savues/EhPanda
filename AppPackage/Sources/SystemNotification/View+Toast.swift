@@ -67,13 +67,13 @@ private struct ToastViewModifier: ViewModifier {
                                     .contentShape(.rect)
                             }
                             .buttonStyle(.plain)
-                            .interactiveHover(.highlight, in: .capsule)
+                            .interactiveHover(.highlight, in: Capsule())
                         } else {
                             ToastMessageView(content: toast)
                         }
                     }
                     .accessibilitySortPriority(-1)
-                    .glassEffect(.regular, in: .capsule)
+                    .glassEffectCompat(.regular, in: Capsule())
                     .id(id)
                     .padding(.horizontal)
                     .padding(.bottom)
