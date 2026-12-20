@@ -1,0 +1,61 @@
+name: Fork build (iOS 18)
+
+# 这个 fork 只保证一件事：EhPanda 在 iOS 18 上能编译、能跑。
+# 上游的工作流依赖自托管 `xcode-27` runner 和 Apple 签名密钥，在本仓库不可用，
+# 已在仓库设置里逐个停用；本文件是新增的，不与上游任何文件冲突。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, port/ios18-minimum]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'READMEs/**'
+      - 'ReleaseNotes/**'
+
+concurrency:
+  group: fork-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iphoneos SDK: $sdk"
+          case "$sdk" in
+            27.*|28.*) ;;
+            *) echo "::error::需要 Xcode 27 或更新（当前 iPhoneOS SDK $sdk）；请改用自托管 runner 或升级镜像"; exit 1 ;;
+          esac
+
+      - name: Build for iOS 18
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project EhPanda.xcodeproj \
+            -scheme EhPanda \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            build 2>&1 | tail -200
+
+      - name: Guard the floor and the language mode
+        run: |
+          set -euo pipefail
+          test "$(grep -c 'IPHONEOS_DEPLOYMENT_TARGET = 18.0' EhPanda.xcodeproj/project.pbxproj)" -ge 10
+          ! grep -q 'IPHONEOS_DEPLOYMENT_TARGET = 2[67]\.0' EhPanda.xcodeproj/project.pbxproj
+          grep -q 'SWIFT_VERSION = 5.0' EhPanda.xcodeproj/project.pbxproj
+          grep -q 'swiftLanguageModes: \[\.v5\]' AppPackage/Package.swift
+          grep -q 'platforms: \[\.iOS(\.v18)\]' AppPackage/Package.swift
+          grep -q 'BareSlashRegexLiterals' AppPackage/Package.swift
+          echo "floor 18 and Swift 5 language mode intact"
