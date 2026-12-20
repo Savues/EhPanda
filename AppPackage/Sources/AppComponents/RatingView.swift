@@ -63,16 +63,25 @@ private extension RatingView {
     }
 
     struct FilledStar: View {
+        /// SwiftUI 的异步渲染线程会构造这个视图，构造本身没有状态，允许跨线程。
+        nonisolated init() {}
+
         var body: some View {
             Image(systemSymbol: .starFill)
         }
     }
     struct HalfFilledStar: View {
+        /// SwiftUI 的异步渲染线程会构造这个视图，构造本身没有状态，允许跨线程。
+        nonisolated init() {}
+
         var body: some View {
             Image(systemSymbol: .starLeadinghalfFilled)
         }
     }
     struct NotFilledStar: View {
+        /// SwiftUI 的异步渲染线程会构造这个视图，构造本身没有状态，允许跨线程。
+        nonisolated init() {}
+
         var body: some View {
             Image(systemSymbol: .star)
         }
