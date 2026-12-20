@@ -330,7 +330,7 @@ struct MyTagsView: View {
             Button(.RLocalizable.myTagsAddTag) {
                 store.send(.addTagTapped)
             }
-            .glassButtonStyleCompat())
+            .glassButtonStyleCompat()
             .interactiveHover(.highlight, in: .capsule)
             .padding()
         }

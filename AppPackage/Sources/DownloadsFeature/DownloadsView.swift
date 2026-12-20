@@ -179,7 +179,7 @@ private extension DownloadsView {
                     store.keyword = ""
                     store.folderFilter = .all
                 }
-                .glassButtonStyleCompat())
+                .glassButtonStyleCompat()
                 .interactiveHover(.highlight, in: .capsule)
                 .padding()
             }

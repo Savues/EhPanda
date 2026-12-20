@@ -5,7 +5,7 @@ import PackageDescription
 // 复用 SwiftPM 的模块路径与链接参数，避免手工拼 1500 个编译单元。
 let package = Package(
     name: "EhPandaApp",
-    platforms: [.iOS(.v26)],
+    platforms: [.iOS(.v18)],
     products: [.executable(name: "EhPanda", targets: ["EhPandaMain"])],
     dependencies: [.package(path: "../AppPackage")],
     targets: [
