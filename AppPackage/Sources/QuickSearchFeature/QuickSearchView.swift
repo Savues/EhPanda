@@ -144,7 +144,7 @@ public struct QuickSearchView: View {
     private func toolbar() -> some ToolbarContent {
         Group {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .cancel, action: dismiss.callAsFunction)
+                Button(action: dismiss.callAsFunction) { Image(systemName: "xmark") }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -205,7 +205,7 @@ extension QuickSearchView {
         var body: some View {
             Form {
                 Section(.name) {
-                    TextField(.optionalPlaceholder, text: $savedSearch.name)
+                    TextField(String(localized: .optionalPlaceholder), text: $savedSearch.name)
                         .submitLabel(.next).focused(focusedField, equals: .name)
                 }
                 Section(.searchTerms) {
@@ -251,7 +251,7 @@ extension QuickSearchView {
 
         private func toolbar() -> some ToolbarContent {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button(role: .confirm, action: confirmAction)
+                Button(action: confirmAction) { Image(systemName: "checkmark") }
             }
         }
     }

@@ -1,3 +1,4 @@
+import AppTools
 public import SwiftUI
 
 /// Toolbar overflow menu that also builds and runs before iOS 27.

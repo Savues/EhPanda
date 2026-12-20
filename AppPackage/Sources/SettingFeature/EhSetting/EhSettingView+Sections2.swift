@@ -92,7 +92,7 @@ struct RatingsSection: View {
 
     var body: some View {
         Section {
-            LabeledContent(.ratingsColor) {
+            LabeledContent(String(localized: .ratingsColor)) {
                 DraftTextField(
                     text: $ehSetting.ratingsColor,
                     title: .ratingsColor,
@@ -164,7 +164,7 @@ struct ThumbnailSettingsSection: View {
         }
 
         Section {
-            LabeledContent(.thumbnailSize) {
+            LabeledContent(String(localized: .thumbnailSize)) {
                 Picker(selection: $ehSetting.thumbnailConfigSize) {
                     ForEach(ehSetting.capableThumbnailConfigSizes) { size in
                         Text(size.value)
@@ -178,7 +178,7 @@ struct ThumbnailSettingsSection: View {
                 .frame(width: 200)
             }
 
-            LabeledContent(.thumbnailRowCount) {
+            LabeledContent(String(localized: .thumbnailRowCount)) {
                 Picker(selection: $ehSetting.thumbnailConfigRows) {
                     ForEach(ehSetting.capableThumbnailConfigRowCounts) { row in
                         Text(row.value)

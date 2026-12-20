@@ -47,7 +47,7 @@ public struct FiltersView: View {
             .synchronize($store.focusedBound, $focusedBound)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismiss.callAsFunction)
+                    Button(action: dismiss.callAsFunction) { Image(systemName: "xmark") }
                 }
             }
             .navigationTitle(.RLocalizable.filters)

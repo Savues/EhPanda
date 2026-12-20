@@ -1,3 +1,4 @@
+import AppTools
 public import SwiftUI
 
 // iOS 26 引入的 Liquid Glass 界面在 26 及以上保持原样；iOS 18–25 上退回系统材质与常规控件，

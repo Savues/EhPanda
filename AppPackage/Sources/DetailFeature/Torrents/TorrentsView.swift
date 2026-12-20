@@ -80,7 +80,6 @@ private extension TorrentsView {
         var body: some View {
             VStack(alignment: .leading, spacing: 10) {
                 counters
-                    .labelIconToTitleSpacing(3)
                     .foregroundStyle(.primary)
                     .font(.footnote)
 

@@ -383,7 +383,7 @@ private struct ReportCloseToolbar: ToolbarContent {
 
     private var closeItem: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button(role: .close, action: action)
+            Button(role: .cancel, action: action) { Image(systemName: "xmark") }
                 .disabled(isDisabled)
         }
     }

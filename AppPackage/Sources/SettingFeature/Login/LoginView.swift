@@ -84,7 +84,7 @@ struct LoginView: View {
                     .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(role: .cancel, action: { store.send(.cancelChallenge) })
+                            Button(role: .cancel, action: { store.send(.cancelChallenge) }) { Image(systemName: "xmark") }
                         }
                     }
                 }
@@ -219,9 +219,9 @@ private struct LoginTextField: View {
 
             Group {
                 if isPassword {
-                    SecureField(description, text: $text)
+                    SecureField(String(localized: description), text: $text)
                 } else {
-                    TextField(description, text: $text)
+                    TextField(String(localized: description), text: $text)
                 }
             }
             .labelsHidden()

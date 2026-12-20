@@ -123,7 +123,6 @@ public struct GalleryThumbnailCell: View {
         } icon: {
             Image(systemSymbol: .starFill)
         }
-        .labelIconToTitleSpacing(2)
         .lineLimit(1)
     }
 
@@ -261,7 +260,6 @@ public struct GalleryThumbnailCell: View {
                 Image(systemSymbol: .photoOnRectangleAngled)
                     .imageScale(.medium)
             }
-            .labelIconToTitleSpacing(2)
         }
     }
 

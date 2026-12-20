@@ -150,14 +150,14 @@ struct ExcludedLanguagesSection: View {
         Section {
             if dynamicTypeSize <= .large {
                 columnHeader
-                ForEach(rows.enumerated(), id: \.offset) { offset, row in
+                ForEach(Array(rows.enumerated()), id: \.offset) { offset, row in
                     ExcludeRow(
                         title: row.title, bindings: row.bindings, isFirstRow: offset == 0,
                         firstIndex: row.firstIndex, updatingOptions: updatingOptions
                     )
                 }
             } else {
-                ForEach(rows.enumerated(), id: \.offset) { offset, row in
+                ForEach(Array(rows.enumerated()), id: \.offset) { offset, row in
                     ExcludeLanguageBlock(
                         title: row.title, bindings: row.bindings, isFirstRow: offset == 0,
                         firstIndex: row.firstIndex, updatingOptions: updatingOptions
@@ -215,7 +215,7 @@ struct ExcludeRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .containerRelativeFrame(.horizontal) { width, _ in width * 0.25 }
 
-            ForEach(bindings.enumerated(), id: \.offset) { offset, binding in
+            ForEach(Array(bindings.enumerated()), id: \.offset) { offset, binding in
                 if isFirstRow && offset == 0 {
                     // The first row has no `original` variant, but its slot has to stay so the rows
                     // below line up under it. An inert placeholder rather than the toggle drawn at
@@ -301,7 +301,7 @@ struct ExcludeLanguageBlock: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             VStack(alignment: .leading, spacing: 12) {
-                ForEach(bindings.enumerated(), id: \.offset) { offset, binding in
+                ForEach(Array(bindings.enumerated()), id: \.offset) { offset, binding in
                     if !(isFirstRow && offset == 0),
                        let category = EhSetting.ExcludedLanguagesCategory(rawValue: offset) {
                         ExcludeLanguageToggle(category: category, isOn: binding)

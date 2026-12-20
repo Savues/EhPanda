@@ -12,7 +12,7 @@ struct DownloadSettingView: View {
         Form {
             Section {
                 VStack(alignment: .leading) {
-                    LabeledContent(.simultaneousDownloads) {
+                    LabeledContent(String(localized: .simultaneousDownloads)) {
                         Text(setting.downloadThreadLimit, format: .number)
                             .monospacedDigit()
                             .contentTransition(.numericText(value: Double(setting.downloadThreadLimit)))

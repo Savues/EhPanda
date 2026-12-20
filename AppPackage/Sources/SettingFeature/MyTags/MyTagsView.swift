@@ -95,9 +95,9 @@ struct MyTagsView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 // Done, the system's confirm button (P-2).
-                Button(role: .confirm) {
+                Button(action: {
                     withAnimation(.default) { _ = store.send(.selectDoneTapped) }
-                }
+                    }) { Image(systemName: "checkmark") }
                 // J-6.
                 .disabled(store.isChangingSelectedTags)
             }
@@ -330,7 +330,7 @@ struct MyTagsView: View {
             Button(.RLocalizable.myTagsAddTag) {
                 store.send(.addTagTapped)
             }
-            .glassButtonStyleCompat()))
+            .glassButtonStyleCompat())
             .interactiveHover(.highlight, in: .capsule)
             .padding()
         }

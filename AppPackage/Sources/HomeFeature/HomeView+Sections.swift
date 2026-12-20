@@ -597,7 +597,7 @@ struct VerticalToplistsStack: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            ForEach(galleries.enumerated(), id: \.offset) { offset, gallery in
+            ForEach(Array(galleries.enumerated()), id: \.offset) { offset, gallery in
                 VStack(spacing: 10) {
                     Button {
                         navigateAction(gallery)

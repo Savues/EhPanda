@@ -144,7 +144,7 @@ struct HeaderSection: View {
                         .contentShape(.circle)
                         .accessibilityHidden(true)
                 }
-                .glassButtonStyleCompat())
+                .glassButtonStyleCompat()
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
                 .overlay {
@@ -188,7 +188,7 @@ struct HeaderSection: View {
                 } label: {
                     downloadIconLabel
                 }
-                .glassButtonStyleCompat())
+                .glassButtonStyleCompat()
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
                 .animation(downloadPreparationAnimation, value: showsMetadataPreparation)
@@ -196,7 +196,7 @@ struct HeaderSection: View {
                 Button(action: downloadAction) {
                     downloadIconLabel
                 }
-                .glassButtonStyleCompat())
+                .glassButtonStyleCompat()
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
             }
@@ -257,7 +257,7 @@ struct HeaderSection: View {
                 $0.visible(galleryDetail.isFavorited)
             }
         }
-        .glassButtonStyleCompat())
+        .glassButtonStyleCompat()
         .buttonBorderShape(.circle)
         .tint(.accentColor)
         .disabled(!didLogin)

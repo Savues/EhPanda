@@ -1,3 +1,4 @@
+import AppTools
 import AppComponents
 import AppModels
 public import ComposableArchitecture
@@ -108,9 +109,7 @@ public struct FolderManagerView: View {
     }
 
     private func editingTextField(_ field: FolderManagerReducer.EditingField) -> some View {
-        TextField(
-            .folderName,
-            text: $store.editingFolderName
+        TextField(String(localized: .folderName), text: $store.editingFolderName
         )
         .autocorrectionDisabled(true)
         .submitLabel(.done)
@@ -123,7 +122,7 @@ public struct FolderManagerView: View {
     private func toolbar() -> some ToolbarContent {
         Group {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close, action: dismiss.callAsFunction)
+                Button(role: .cancel, action: dismiss.callAsFunction) { Image(systemName: "xmark") }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {

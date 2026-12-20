@@ -588,7 +588,7 @@ private struct HorizontalPager<PageView: View>: View {
                 // `enumerated()` rather than indexing by position: `\.offset` is the identical
                 // 0-based position id the `indices` form produced, so the scroll ids are unchanged,
                 // and the page is read as an element instead of through an unguarded subscript.
-                ForEach(positions.enumerated(), id: \.offset) { _, page in
+                ForEach(Array(positions.enumerated()), id: \.offset) { _, page in
                     content(page)
                         .containerRelativeFrame(.horizontal)
                         // Pages re-normalize to LTR: `imageContainerConfigs` already swaps the

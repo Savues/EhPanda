@@ -110,7 +110,7 @@ struct AppActivityLogsView: View {
             Button {
                 isRunPickerPresented = true
             } label: {
-                Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCalendar)
+                Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCircle)
             }
         }
     }
@@ -165,7 +165,7 @@ private struct RunPickerSheet: View {
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismissAction)
+                    Button(action: dismissAction) { Image(systemName: "xmark") }
                 }
             }
         }
