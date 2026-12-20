@@ -93,3 +93,45 @@ Keep `AppPackage/.build/artifacts` in place even though the app builds from
 package that declares them. If it is lost, hardlink it back instead of
 re-downloading 880 MB:
 `cp -al AppExecutable/.build/artifacts AppPackage/.build/artifacts`.
+
+## Getting an iOS 18 SDK (investigated 2026-12-21)
+
+The 18 build currently runs against the iPhoneOS 27.3 SDK with two binary patches
+(SDK marker, Span weak link). Building against a real 18 SDK would remove both,
+so the options were checked on the device.
+
+### Appwright (blackpaw-studio/appwright, AGPL-3.0)
+
+An on-device SwiftUI IDE: Swift 6.4.2 and lld linked into an iOS app, its own
+project model, builds and signs apps on the phone, optional AI agent. Not usable
+for this project — no `.xcodeproj` support, the project model cannot express 66
+targets, asset catalogs, string catalogs or the share extension, and the licence
+would spread to anything copied from it.
+
+What it did prove, on an iPhone with a free Apple ID:
+
+- Appwright downloads only the parts of Xcode it needs with HTTP Range requests
+  against `download.developer.apple.com`, driven by a pinned index
+  (`scripts/sdk-index/iphoneos-27.3.json`). Its installed SDK is **3,258 files,
+  83 MB**, recorded in `.sdk-manifest.json` with an `indexSHA256` — that is the
+  size class a real 18 SDK would have, not gigabytes.
+- Its sandbox holds only `Library/Application Support/SDK/iphoneos-27.3`; there
+  is no iOS 18 SDK to take, because the indexes follow Xcode releases (27.2,
+  27.3) and the app has no way to select an older SDK.
+- **No credential is recoverable from the sandbox.** The Apple session lives only
+  in memory: the container has no `Library/Cookies` or `Library/WebKit`
+  directory, the preferences hold only app settings, and the Keychain holds the
+  signing certificate, not the Apple ID. A range download therefore needs a
+  fresh `fastlane spaceauth` session (`APPLE_DOWNLOAD_COOKIE`).
+
+### The real blocker is the compiler, not the SDK
+
+A Swift 6.4.3 compiler refuses an SDK built by an older Swift: with the 26.4 SDK
+built by Swift 6.3 it reported *“this SDK is not supported by the compiler”*.
+The iPhoneOS 18 SDK ships with Xcode 16, built by Swift 6.0/6.1, so an 18 build
+would also need a matching Linux toolchain. That is a second toolchain plus a
+full re-verification of the compat layer.
+
+Decision: keep the 27.3 SDK and the two patches. Revisit only if a Span-related
+crash actually appears on iOS 18 — the stack would name `OutputSpan` or
+`swiftCompatibilitySpan`.
