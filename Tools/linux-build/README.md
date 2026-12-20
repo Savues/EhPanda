@@ -37,3 +37,21 @@ Linking needs three fixes on top of SwiftPM's command:
 2. `-lxml2` resolves to the host's ELF `libxml2.so`; link the SDK's
    `libxml2.tbd` instead.
 3. `__isPlatformVersionAtLeast` comes from `libclang_rt.ios.a`.
+
+## Post-link patches (iOS 18 build)
+
+`patch-binary.py` runs on the linked executable before signing:
+
+- **LC_BUILD_VERSION.sdk** is raised to 26.0. The Linux clang writes the
+  deployment target there instead of the SDK version, and iOS reads that field
+  when deciding whether to adopt the current design language. Left at 18.0 the
+  app loses Liquid Glass even on iOS 26.
+- **@rpath/libswiftCompatibilitySpan.dylib** becomes a weak load command, and
+  the Span imports in the chained-fixup table become `weak_import`. Swift 6.2's
+  Span is back-deployed through that library below iOS 26, the slim SDK ships
+  only its `.tbd`, and dyld otherwise aborts at launch.
+
+The app must not actually use Span on iOS 18. `AnimatedImageFeature` reads image
+headers through `UnsafeRawBufferPointer`, and `swift-collections` is pinned to
+1.4.1 because 1.7.x uses Span internally. If a Span symbol ever turns up in a
+crash log on 18, the dependency needs patching rather than weak-linking.
