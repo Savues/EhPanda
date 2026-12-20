@@ -60,7 +60,7 @@ export PKG_CONFIG_LIBDIR="$OUT/pkgconfig"
 
 echo "==> 1/4 compiling and capturing the link command"
 cd "$ROOT/AppExecutable"
-/usr/bin/swift build --product EhPanda --build-system native \
+"$SWIFT_BIN/swift" build --product EhPanda --build-system native \
   --destination "$OUT/destination.json" -v > "$OUT/build.log" 2>&1 || true
 if ! grep -q "clang -filelist" "$OUT/build.log"; then
   echo "build failed before linking; see $OUT/build.log" >&2; tail -25 "$OUT/build.log" >&2; exit 1
@@ -85,7 +85,7 @@ sh "$OUT/link.sh"
 echo "==> 3/4 patching the executable"
 "$ROOT/Tools/linux-build/patch-binary.py" .build/arm64-apple-ios/debug/EhPanda
 cp .build/arm64-apple-ios/debug/EhPanda "$OUT/EhPanda.unstripped"
-"$TOOLKIT/llvm-strip" -x .build/arm64-apple-ios/debug/EhPanda
+${LLVM_STRIP:-llvm-strip} -x .build/arm64-apple-ios/debug/EhPanda
 
 echo "==> 4/4 assembling and signing"
 rm -rf "$APP" && cp -a "$BASE_APP" "$APP"
@@ -99,7 +99,7 @@ d["MinimumOSVersion"] = "18.0"
 plistlib.dump(d, open(p, "wb"))
 print("MinimumOSVersion", d["MinimumOSVersion"])
 PY
-"$TOOLKIT/ldid" -S"$ENTITLEMENTS" "$APP/EhPanda"
+${LDID:-ldid} -S"$ENTITLEMENTS" "$APP/EhPanda"
 rm -rf "$OUT/stage" && mkdir -p "$OUT/stage/Payload" && cp -a "$APP" "$OUT/stage/Payload/"
 (cd "$OUT/stage" && rm -f ../EhPanda-ios18.ipa && zip -qry ../EhPanda-ios18.ipa Payload)
 ls -lh "$OUT/EhPanda-ios18.ipa"

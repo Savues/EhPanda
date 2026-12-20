@@ -45,7 +45,9 @@ deliberately out of this pass and recorded here as a later option.
 `Tools/linux-build/build-ios18.sh` reproduces the shipped IPA from a synced
 tree: compile, link, patch the executable, assemble the bundle from an official
 IPA, sign with `ldid`, zip. Environment variables override every path; the
-defaults match the build machine.
+defaults match the build machine. The script was run end to end on 2026-12-21 and
+reproduced a binary with , CoreLocation instead of
+_LocationEssentials, and a weak Span compatibility library.
 
 After a build, check these before releasing:
 
