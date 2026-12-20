@@ -58,9 +58,14 @@ extension PackageDescription.Target.Dependency {
     static let telemetryDeck: Self = .product(name: "TelemetryDeck", package: "SwiftSDK")
 }
 
+#if os(Linux)
+// Linux 交叉构建没有可用的 swiftlint 可执行文件，跳过构建期 lint 插件。
+let swiftLintPlugins: [PackageDescription.Target.PluginUsage] = []
+#else
 let swiftLintPlugins: [PackageDescription.Target.PluginUsage] = [
     .plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")
 ]
+#endif
 
 // Adopt the next language mode's available features consistently across sources and tests.
 // Keep these aligned with the project-level Xcode build settings.

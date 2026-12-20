@@ -76,9 +76,9 @@ public struct ReadingView: View {
                 .scrollEdgeEffectHidden(!store.showsPanel, for: .bottom)
                 .toolbar(content: readingToolbar)
                 .toolbarTitleDisplayMode(.inline)
-                .toolbarMinimizationBehavior(.never, for: .navigationBar)
+                .toolbarMinimizationBehaviorCompat(minimizes: false, for: .navigationBar)
                 .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .navigationBar)
-                .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .statusBar)
+                .toolbarVisibilityForStatusBarCompat(store.showsPanel ? .visible : .hidden)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 // Outside captures, the home indicator follows the controls like the status bar.
                 // The system still answers a swipe from the edge when its indicator is hidden.

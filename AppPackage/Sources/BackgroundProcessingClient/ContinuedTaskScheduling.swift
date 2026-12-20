@@ -125,7 +125,11 @@ private func submitTaskRequest(
     // A request the system cannot start immediately waits behind other work instead of
     // failing outright, which matters because nothing catches a lost session.
     request.strategy = .queue
-    try await BGTaskScheduler.shared.submitTaskRequest(request)
+    if #available(iOS 27.0, *) {
+        try await BGTaskScheduler.shared.submitTaskRequest(request)
+    } else {
+        try BGTaskScheduler.shared.submit(request)
+    }
 }
 
 /// Forwards ``ContinuedProcessingTasking`` straight to a system task, and does nothing else.

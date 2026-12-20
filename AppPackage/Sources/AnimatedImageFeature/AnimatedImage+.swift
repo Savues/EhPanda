@@ -212,12 +212,12 @@ extension Data {
 
     private static func littleEndianUInt32(_ bytes: RawSpan, offset: Int) -> UInt32 {
         guard offset >= 0, offset + 4 <= bytes.byteCount else { return 0 }
-        return bytes.load(fromByteOffset: offset, as: UInt32.self, .littleEndian)
+        return UInt32(littleEndian: bytes.load(fromByteOffset: offset, as: UInt32.self))
     }
 
     private static func bigEndianUInt32(_ bytes: RawSpan, offset: Int) -> UInt32 {
         guard offset >= 0, offset + 4 <= bytes.byteCount else { return 0 }
-        return bytes.load(fromByteOffset: offset, as: UInt32.self, .bigEndian)
+        return UInt32(bigEndian: bytes.load(fromByteOffset: offset, as: UInt32.self))
     }
 }
 
