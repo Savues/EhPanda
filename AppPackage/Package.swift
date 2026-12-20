@@ -1301,7 +1301,7 @@ let targets: [PackageDescription.Target] = [
 let package = Package(
     name: "AppPackage",
     defaultLocalization: "en",
-    platforms: [.iOS(.v27)],
+    platforms: [.iOS(.v26)],
     products: targets
         .filter({
             !$0.isTest
