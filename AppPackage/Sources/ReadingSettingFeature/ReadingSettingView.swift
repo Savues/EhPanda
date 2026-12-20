@@ -104,7 +104,7 @@ public struct ReadingSettingView: View {
                 )
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.reading)
     }
 }

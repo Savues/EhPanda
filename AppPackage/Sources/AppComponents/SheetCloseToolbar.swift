@@ -16,7 +16,7 @@ public struct SheetCloseToolbar: ToolbarContent {
 
     private var closeItem: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button(role: .close, action: dismiss.callAsFunction)
+            Button(role: .cancel, action: dismiss.callAsFunction) { Image(systemName: "xmark") }
         }
     }
 }

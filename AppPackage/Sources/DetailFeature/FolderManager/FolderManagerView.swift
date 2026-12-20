@@ -51,7 +51,7 @@ public struct FolderManagerView: View {
                         }
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .overlay(content: { stateOverlay })
             .confirmationDialog(
                 $store.scope(\.$confirmationDialog, action: \.confirmationDialog)

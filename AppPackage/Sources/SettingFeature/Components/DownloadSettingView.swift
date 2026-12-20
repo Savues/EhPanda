@@ -38,7 +38,7 @@ struct DownloadSettingView: View {
                 Text(.networkDescription)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.title)
     }
 }

@@ -25,7 +25,7 @@ struct HomeSheetView: View {
                 NavigationStack { HistoryView(store: store).toolbar { SheetCloseToolbar() } }
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .privacyMask()
         .background {
             @UIBindable var presentationStore = store

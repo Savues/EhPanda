@@ -40,7 +40,7 @@ struct ReportFormView: View {
                 }
                 .navigationTitle(store.phase == .sent ? Text(verbatim: "") : Text(.commentReport(store.site)))
                 .toolbarTitleDisplayMode(.inline)
-                .safeAreaBar(edge: .bottom) {
+                .safeAreaBarCompat(edge: .bottom) {
                     primaryButton
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
@@ -111,7 +111,7 @@ struct ReportFormView: View {
                     .containerRelativeFrame(.vertical) { length, _ in length }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+            .scrollEdgeEffectStyleCompat(.soft, for: [.top, .bottom])
         }
     }
 
@@ -174,7 +174,7 @@ struct ReportFormView: View {
         }
         .formStyle(.grouped)
         .disabled(store.phase == .sending)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+        .scrollEdgeEffectStyleCompat(.soft, for: [.top, .bottom])
         .animation(reduceMotion ? nil : .default, value: store.reason != nil)
         .animation(reduceMotion ? nil : .default, value: store.emailInvalid)
         .onChange(of: store.emailInvalid) { _, isInvalid in
@@ -306,7 +306,7 @@ private struct ReportPrimaryButton: View {
                 // The labels swap in place so the bar never jumps (C-13).
                 .transaction { $0.animation = nil }
         }
-        .buttonStyle(.glassProminent)
+        .glassButtonStyleCompat(prominent: true)
         .interactiveHover(.highlight, in: .capsule)
         .controlSize(.large)
         .tint(.accentColor)

@@ -134,7 +134,7 @@ public struct QuickSearchView: View {
             .synchronize($store.focusedField, $focusedField)
             .environment(\.editMode, $store.listEditMode)
             .animation(listAnimation, value: store.listEditMode)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .toolbar(content: toolbar)
             .navigationDestination(item: $store.editKind) { editSavedSearchView(for: $0) }
             .navigationTitle(.RLocalizable.quickSearch)
@@ -233,7 +233,7 @@ extension QuickSearchView {
                     )
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .toolbar(content: toolbar)
             .onSubmit(of: .text, onTextFieldSubmitted)
             .navigationTitle(title)

@@ -48,7 +48,7 @@ struct EhSettingView: View {
                     $0.visible(store.loadingState.is(\.failed))
                 }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.hostSettings(galleryHost.rawValue))
     }
     // MARK: Form
@@ -95,7 +95,7 @@ struct EhSettingView: View {
                 MultiplePageViewerSection(ehSetting: ehSetting, updatingOptions: store.updatingOptions)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
     }
 }
 

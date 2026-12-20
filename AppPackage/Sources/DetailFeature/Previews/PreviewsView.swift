@@ -72,7 +72,7 @@ struct PreviewsView: View {
                 store.send(.fetchPreviewURLs(page))
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.previews)
     }
 }

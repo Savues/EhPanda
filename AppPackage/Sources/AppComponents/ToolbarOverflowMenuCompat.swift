@@ -74,9 +74,11 @@ public struct HighPriorityToolbarItem<Content: View>: ToolbarContent {
             ToolbarItem(placement: placement) { content }
                 .sharedBackgroundVisibility(hidesSharedBackground ? .hidden : .automatic)
                 .visibilityPriority(.high)
-        } else {
+        } else if #available(iOS 26.0, *) {
             ToolbarItem(placement: placement) { content }
                 .sharedBackgroundVisibility(hidesSharedBackground ? .hidden : .automatic)
+        } else {
+            ToolbarItem(placement: placement) { content }
         }
     }
 }

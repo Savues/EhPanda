@@ -109,7 +109,7 @@ public struct FavoritesView: View {
         } else {
             NotLoginView(action: { store.send(.onNotLoginViewButtonTapped) })
                 .transition(.opacity)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
         }
     }
 

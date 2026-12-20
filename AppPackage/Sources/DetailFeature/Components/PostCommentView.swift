@@ -43,7 +43,7 @@ struct PostCommentView: View {
         NavigationStack {
             TextEditor(text: $content)
                 .frame(maxHeight: .infinity, alignment: .top)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
                 .focused($isTextEditorFocused)
                 .accessibilityLabel(.accessibilityComment)
                 .padding()

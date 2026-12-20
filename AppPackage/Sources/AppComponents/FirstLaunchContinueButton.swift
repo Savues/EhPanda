@@ -24,7 +24,7 @@ public struct FirstLaunchContinueButton: View {
                 .frame(maxWidth: .infinity)
                 .foregroundStyle(isEnabled ? Self.onAccentLabel : Color.secondary)
         }
-        .buttonStyle(.glassProminent)
+        .glassButtonStyleCompat(prominent: true)
         .interactiveHover(.highlight, in: .capsule)
         .controlSize(.large)
         .tint(.accentColor)

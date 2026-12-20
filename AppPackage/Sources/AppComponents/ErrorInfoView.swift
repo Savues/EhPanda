@@ -59,31 +59,30 @@ public struct ErrorInfoView: View {
                             context.sorted(by: { $0.key.rawValue < $1.key.rawValue }),
                             id: \.key
                         ) { key, value in
-                            LabeledContent(key.label, value: value.displayValue)
+                            LabeledContent { Text(value.displayValue) } label: { Text(key.label) }
                         }
                     }
                 }
                 Section(.errorInfoEnvironment) {
-                    LabeledContent(
-                        .errorInfoAppVersion,
-                        value: "\(AppInfo.version) (\(AppInfo.build))"
-                    )
-                    LabeledContent(
-                        .errorInfoDevice,
-                        value: deviceName
-                    )
-                    LabeledContent(
-                        .errorInfoOS,
-                        value: ProcessInfo.processInfo.operatingSystemVersionString
-                    )
+                    LabeledContent {
+                        Text("\(AppInfo.version) (\(AppInfo.build))")
+                    } label: {
+                        Text(.errorInfoAppVersion)
+                    }
+                    LabeledContent { Text(deviceName) } label: { Text(.errorInfoDevice) }
+                    LabeledContent {
+                        Text(ProcessInfo.processInfo.operatingSystemVersionString)
+                    } label: {
+                        Text(.errorInfoOS)
+                    }
                 }
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.errorInfoView)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(.error)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close, action: dismiss.callAsFunction)
+                    Button(role: .cancel, action: dismiss.callAsFunction) { Image(systemName: "xmark") }
                 }
             }
         }

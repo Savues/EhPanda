@@ -88,7 +88,7 @@ extension ContinuedTaskScheduling {
                 forTaskWithIdentifier: identifier,
                 using: .main
             ) { task in
-                guard let continuedTask = task as? BGContinuedProcessingTask else {
+                guard #available(iOS 26.0, *), let continuedTask = task as? BGContinuedProcessingTask else {
                     // Nothing else will ever complete a task the store refuses to hold, and an
                     // uncompleted task can get the app killed, so the stray is ended right here.
                     task.setTaskCompleted(success: false)
@@ -117,6 +117,8 @@ private func submitTaskRequest(
     title: String,
     subtitle: String
 ) async throws {
+    // iOS 18–25：没有继续处理任务，后台下载在切后台后暂停，回到前台续传。
+    guard #available(iOS 26.0, *) else { return }
     let request = BGContinuedProcessingTaskRequest(
         identifier: identifier,
         title: title,
@@ -137,6 +139,7 @@ private func submitTaskRequest(
 /// Every line here is untestable by construction, which is the point: this adapter and the live
 /// scheduling value above are the whole of the untestable surface, and the store's lifecycle
 /// logic now sits on the far side of them.
+@available(iOS 26.0, *)
 @MainActor
 final class SystemContinuedTask: ContinuedProcessingTasking {
     private let task: BGContinuedProcessingTask

@@ -95,7 +95,7 @@ struct CommentsView: View {
             ReportFormView(store: store)
                 .privacyMask()
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .toast($store.scope(\.$toast, action: \.toast))
         .animation(.default, value: store.scrollRowOpacity)
         .toolbar(content: toolbar)

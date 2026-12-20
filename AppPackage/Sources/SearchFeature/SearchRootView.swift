@@ -39,7 +39,7 @@ public struct SearchRootView: View {
                 )
             }
             .scrollIndicators(.hidden)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .onGeometryChange(for: CGFloat.self, of: \.size.height) {
                 containerHeight = $0
             }
@@ -82,7 +82,7 @@ public struct SearchRootView: View {
                 galleryDestination(store)
             }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .scrollEdgeEffectStyleCompat(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 
     @ContentBuilder private func toolbar() -> some ToolbarContent {

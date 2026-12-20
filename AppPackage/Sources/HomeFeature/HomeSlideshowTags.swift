@@ -11,7 +11,7 @@ struct HomeSlideshowTags: View {
     let gallery: Gallery
 
     var body: some View {
-        GlassEffectContainer(spacing: 0) {
+        GlassEffectContainerCompat(spacing: 0) {
             TagCloudView(data: gallery.homeSlideshowTags) { tag in
                 let translation = tagTranslator.lookup(
                     word: tag.id, returnOriginal: !setting.translateTags
@@ -21,7 +21,7 @@ struct HomeSlideshowTags: View {
                     padding: .init(top: 4, leading: 8, bottom: 4, trailing: 8),
                     textColor: colorScheme == .dark ? .primary : .secondary, backgroundColor: .clear
                 )
-                .glassEffect(.regular, in: .rect(cornerRadius: 6))
+                .glassEffectCompat(.regular, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
             }
         }
         .accessibilityIdentifier("home_slideshow_tags")

@@ -109,7 +109,7 @@ struct DownloadInspectorView: View {
                 .listStyle(.insetGrouped)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .toast($store.scope(\.$toast, action: \.toast))
         .navigationTitle(.downloadStatus)
         .toolbarTitleDisplayMode(.inline)

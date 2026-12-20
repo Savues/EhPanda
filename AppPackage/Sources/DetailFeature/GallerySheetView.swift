@@ -20,6 +20,6 @@ public struct GallerySheetView: View {
         } destination: { store in
             galleryDestination(store)
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
     }
 }

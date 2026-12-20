@@ -69,7 +69,7 @@ public struct AdaptiveStack<Content: View>: View {
 
     private var spacedContent: some View {
         Group(subviews: content) { subviews in
-            ForEach(subviews.enumerated(), id: \.element.id) { offset, subview in
+            ForEach(Array(subviews.enumerated()), id: \.element.id) { offset, subview in
                 subview
                 if offset < subviews.count - 1 || subviews.count <= 1 {
                     Spacer()

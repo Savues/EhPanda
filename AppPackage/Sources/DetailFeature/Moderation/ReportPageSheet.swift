@@ -21,7 +21,7 @@ struct ReportPageSheet: View {
                 url: input.url, cookies: input.cookies, loadsPage: Self.loadsPage
             )
                 .ignoresSafeArea(edges: .bottom)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
                 .toolbar {
                     SheetCloseToolbar()
                 }

@@ -38,7 +38,7 @@ public struct DownloadsView: View {
             action: \.path
         ) {
             downloadsList
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
                 .overlay {
                     emptyStateView
                         .padding(.horizontal, 24)
@@ -135,7 +135,7 @@ private extension DownloadsView {
                 }
                 .scrollTargetLayout()
                 .padding(.horizontal)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .scrollEdgeEffectStyleCompat(.soft, for: .top)
             }
             .scrollPosition(id: $store.visibleGalleryID, anchor: .top)
         }
@@ -179,7 +179,7 @@ private extension DownloadsView {
                     store.keyword = ""
                     store.folderFilter = .all
                 }
-                .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                .glassButtonStyleCompat()))
                 .interactiveHover(.highlight, in: .capsule)
                 .padding()
             }

@@ -26,7 +26,7 @@ struct LaboratorySettingView: View {
             }
             .padding()
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyleCompat(.soft, for: .top)
         .navigationTitle(.laboratory)
         // Pushed from the Setting root, whose designed mode is `inlineLarge`, an automatic title resolves to the
         // inline one, and while a launch route builds the stack the mode is not settled yet, so it flips between
@@ -85,8 +85,8 @@ struct LaboratoryCell: View {
         .background(bgColor)
         .clipShape(.rect(cornerRadius: 15))
         .animation(.default, value: isOn)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 15))
-        .interactiveHover(.highlight, in: .rect(cornerRadius: 15))
+        .glassEffectCompat(.interactive, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .interactiveHover(.highlight, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
         .accessibilityRepresentation {
             Toggle(isOn: $isOn) {
                 Text(title)

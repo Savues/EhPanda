@@ -29,7 +29,7 @@ public struct MyTagEditorView: View {
                     removeSection
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(store.isAdding ? .RLocalizable.myTagsAddTag : .myTagsEditTag)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {

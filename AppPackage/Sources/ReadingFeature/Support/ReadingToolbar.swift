@@ -44,7 +44,7 @@ struct ReadingToolbar: ToolbarContent {
                 .padding(.horizontal, 12)
                 // Match the native toolbar glass height while allowing taller content to grow.
                 .frame(minHeight: 44)
-                .glassEffect(.regular)
+                .glassEffectCompat(.regular)
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button {

@@ -42,13 +42,13 @@ public struct SettingView: View {
                 }
                 .padding(.vertical, 40).padding(.horizontal)
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .scrollEdgeEffectStyleCompat(.soft, for: .top)
             .navigationTitle(.RLocalizable.setting)
             .toolbarTitleDisplayMode(designedTitleDisplayMode)
         } destination: { pathStore in
             destination(pathStore)
         }
-        .scrollEdgeEffectStyle(softBottomEdge ? .soft : .automatic, for: .bottom)
+        .scrollEdgeEffectStyleCompat(softBottomEdge ? .soft : .automatic, for: .bottom)
         .contentMargins(.bottom, softBottomEdge ? Self.softBottomEdgeClearance : 0, for: .scrollContent)
     }
 
