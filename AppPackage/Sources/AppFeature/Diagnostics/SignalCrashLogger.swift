@@ -7,6 +7,9 @@ nonisolated(unsafe) private var crashLogFileDescriptor: Int32 = -1
 
 private let crashLogFrameCount = 200
 
+/// 构建标记：确认设备上跑的是哪一版诊断包。
+let ehpandaBuildMarker = "ios26-fix2-nonisolated-stars"
+
 /// Writes a signal-level crash backtrace into `Documents/Logs/crash-last.txt`.
 ///
 /// This exists only for the Linux cross-built IPA: that build has no dSYM and no
@@ -25,7 +28,7 @@ enum SignalCrashLogger {
         guard crashLogFileDescriptor >= 0 else { return }
 
         let stamp = ISO8601DateFormatter().string(from: Date())
-        let header = "\n\n=== launch \(stamp) ===\n"
+        let header = "\n\n=== launch \(stamp) build=\(ehpandaBuildMarker) ===\n"
         header.withCString { _ = write(crashLogFileDescriptor, $0, strlen($0)) }
 
         for signo in [SIGABRT, SIGSEGV, SIGILL, SIGFPE, SIGBUS, SIGTRAP] {
